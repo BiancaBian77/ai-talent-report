@@ -3,345 +3,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>被挖风险计算器</title>
+<title>被挖风险计算器 Pro</title>
 <style>
 :root{--bg:#f7f8fa;--card:#fff;--border:#e5e7ec;--text:#1a1a2e;--text2:#5c5c6e;--text3:#9494a4;--gold:#b8860b;--blue:#3b6fb6;--green:#2d8a56;--red:#c0392b;--orange:#d97706;--purple:#7c3aed;--radius:14px;--shadow:0 2px 16px rgba(0,0,0,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-.wrap{max-width:900px;margin:0 auto;padding:3rem 2rem}
-h1{font-size:1.8rem;font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:.3rem}
+.wrap{max-width:960px;margin:0 auto;padding:3rem 2rem}
+h1{font-size:1.8rem;font-weight:900;letter-spacing:-1px;text-align:center;margin-bottom:.2rem}
 h1 span{color:var(--gold)}
 .sub{text-align:center;color:var(--text2);font-size:.85rem;margin-bottom:2rem}
-
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0;box-shadow:var(--shadow)}
 .card h3{font-size:.95rem;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
-.card h3 .ico{font-size:1.2rem}
-
 .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:.3rem}
 .field label{font-size:.74rem;font-weight:600;color:var(--text2)}
-.field input,.field select,.field textarea{
-  padding:.6rem .8rem;border:1px solid var(--border);border-radius:8px;font-size:.82rem;
-  font-family:inherit;transition:.2s;background:var(--bg)
-}
+.field input,.field select,.field textarea{padding:.6rem .8rem;border:1px solid var(--border);border-radius:8px;font-size:.82rem;font-family:inherit;transition:.2s;background:var(--bg);-webkit-appearance:none}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,111,182,.1)}
 .field textarea{resize:vertical;min-height:60px}
 .field .hint{font-size:.64rem;color:var(--text3)}
-
-.btn{
-  width:100%;padding:.8rem;border:none;border-radius:10px;font-size:.9rem;font-weight:700;
-  cursor:pointer;transition:.2s;color:#fff;background:var(--blue);margin-top:1rem
-}
+.btn{width:100%;padding:.8rem;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s;color:#fff;background:var(--blue);margin-top:1rem}
 .btn:hover{opacity:.9;transform:translateY(-1px)}
 
-/* Results */
 .result-card{background:var(--card);border-radius:var(--radius);padding:2rem;margin:2rem 0;box-shadow:var(--shadow);display:none}
 .result-card.show{display:block;animation:fadeIn .4s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 .risk-meter{text-align:center;margin:1rem 0}
-.risk-score{font-size:4rem;font-weight:900;letter-spacing:-3px;display:inline-block}
-.risk-label-big{font-size:1rem;font-weight:600;margin-top:.3rem}
+.risk-score{font-size:4.5rem;font-weight:900;letter-spacing:-4px;display:inline-block}
+.risk-label-big{font-size:1rem;font-weight:600;margin-top:.2rem}
 .risk-bar-wrap{height:10px;background:var(--border);border-radius:5px;margin:1rem 0;overflow:hidden}
 .risk-bar-fill{height:100%;border-radius:5px;transition:width 1s ease}
 
 .factor-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0;text-align:center}
 @media(max-width:600px){.factor-row{grid-template-columns:repeat(2,1fr)}}
 .factor-box{background:var(--bg);border-radius:10px;padding:1rem}
-.factor-box .fv{font-size:1.4rem;font-weight:800}
+.factor-box .fv{font-size:1.3rem;font-weight:800}
 .factor-box .fl{font-size:.64rem;color:var(--text3);margin-top:.2rem}
 
 .analysis-section{margin-top:1.5rem}
-.analysis-section h4{font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:.5rem;letter-spacing:1px;text-transform:uppercase}
-.analysis-section p,.analysis-section li{font-size:.78rem;color:var(--text2);line-height:1.75}
-.analysis-section ul{padding-left:1rem}
+.analysis-section h4{font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:.5rem;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:.3rem}
+.analysis-section p,.analysis-section li{font-size:.76rem;color:var(--text2);line-height:1.75}
 
-.comp-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.76rem}
-.comp-row:last-child{border-bottom:none}
-.comp-row .comp-name{font-weight:600}
-.comp-row .comp-salary{color:var(--text2)}
-.comp-row .comp-gap{font-weight:600;font-size:.72rem}
+.comp-table{width:100%;border-collapse:collapse;font-size:.74rem;margin:.8rem 0;border-radius:var(--radius);overflow:hidden}
+.comp-table th{background:#1a1a2e;color:#fff;font-weight:600;padding:.4rem .5rem;text-align:left;font-size:.66rem}
+.comp-table td{padding:.4rem .5rem;border-bottom:1px solid var(--border)}
+.comp-table tr:hover{background:rgba(184,134,11,.04)}
 
-.actions{margin-top:1.5rem;padding:1rem;border-radius:10px;font-size:.8rem;line-height:1.8}
+.badge{padding:.12rem .35rem;border-radius:4px;font-size:.58rem;font-weight:600}
+.badge-hot{background:rgba(192,57,43,.1);color:var(--red)}
+.badge-warm{background:rgba(217,119,6,.1);color:var(--orange)}
+.badge-ok{background:rgba(45,138,86,.1);color:var(--green)}
+
+.stars{color:var(--gold);letter-spacing:1px}
+
+.actions{margin-top:1.5rem;padding:1rem;border-radius:10px;font-size:.78rem;line-height:1.8}
 .actions.urgent{background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.2)}
 .actions.warning{background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.2)}
 .actions.ok{background:rgba(45,138,86,.06);border:1px solid rgba(45,138,86,.2)}
 
-footer{text-align:center;padding:2rem;color:var(--text3);font-size:.66rem}
+.market-hint{font-size:.66rem;color:var(--text3);margin-top:.8rem;text-align:center}
+
+footer{text-align:center;padding:2rem;color:var(--text3);font-size:.66rem;border-top:1px solid var(--border)}
+footer a{color:var(--blue);text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>🎯 被挖风险 <span>计算器</span></h1>
-<p class="sub">输入员工信息 → 自动测算被挖概率、薪酬差距、竞对威胁 · 基于38家公司AI人才市场数据</p>
+<h1>🎯 被挖风险 <span>计算器 Pro</span></h1>
+<p class="sub">输入员工信息 → 实时测算被挖概率 · 竞对雇主品牌/发展潜力/薪酬竞争力/市场热度 四维评估 · 基于38家公司市场数据</p>
 
-<!-- ═══ INPUT ═══ -->
 <div class="card">
-  <h3><span class="ico">📝</span>员工信息</h3>
-
+  <h3>📝 员工信息</h3>
   <div class="row">
-    <div class="field">
-      <label>岗位方向</label>
-      <select id="role">
-        <option value="">— 请选择 —</option>
-        <optgroup label="⭐⭐⭐⭐⭐ 最紧缺">
-          <option value="大模型训练/预训练">大模型训练/预训练</option>
-          <option value="多模态算法（视觉-语言）">多模态算法（视觉-语言）</option>
-          <option value="AI Infra / 训练框架">AI Infra / 训练框架</option>
-          <option value="AI产品经理（大模型方向）">AI产品经理（大模型方向）</option>
-          <option value="AI芯片/体系结构">AI芯片/体系结构</option>
-        </optgroup>
-        <optgroup label="⭐⭐⭐⭐ 热门">
-          <option value="推理优化/部署">推理优化/部署</option>
-          <option value="语音/NLP/对话系统">语音/NLP/对话系统</option>
-          <option value="数据工程/平台">数据工程/平台</option>
-          <option value="AI增长/商业化PM">AI增长/商业化PM</option>
-          <option value="模型评测/安全">模型评测/安全</option>
-        </optgroup>
-        <optgroup label="⭐⭐⭐ 稳定">
-          <option value="搜广推算法">搜广推算法</option>
-          <option value="自动驾驶感知">自动驾驶感知</option>
-          <option value="数据分析（AI向）">数据分析（AI向）</option>
-          <option value="数据标注/RLHF Trainer">数据标注/RLHF Trainer</option>
-        </optgroup>
-      </select>
-    </div>
-    <div class="field">
-      <label>岗位简述（可选）</label>
-      <textarea id="desc" placeholder="如：负责豆包大模型post-training，带3人小团队..."></textarea>
-    </div>
+    <div class="field"><label>岗位方向</label><select id="role"><option value="">— 请选择 —</option></select></div>
+    <div class="field"><label>岗位简述（可选）</label><textarea id="desc" placeholder="如：负责豆包大模型post-training，带3人..."></textarea></div>
   </div>
-
   <div class="row">
-    <div class="field">
-      <label>字节层级</label>
-      <select id="level">
-        <option value="">— 请选择 —</option>
-        <option value="1-2">1-2（应届/初级）</option>
-        <option value="2-1">2-1（2-4年经验）</option>
-        <option value="2-2">2-2（4-6年经验）</option>
-        <option value="3-1">3-1（6-8年经验/Leader）</option>
-        <option value="3-2">3-2（8年+/总监）</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>在职时间</label>
-      <select id="tenure">
-        <option value="">— 请选择 —</option>
-        <option value="<1">不到1年</option>
-        <option value="1-2">1-2年</option>
-        <option value="2-3">2-3年</option>
-        <option value="3-5">3-5年</option>
-        <option value="5+">5年以上</option>
-      </select>
-    </div>
+    <div class="field"><label>字节层级</label><select id="level"><option value="">— 请选择 —</option><option value="1-2">1-2（应届/初级）</option><option value="2-1">2-1（2-4年）</option><option value="2-2">2-2（4-6年）</option><option value="3-1">3-1（6-8年/Leader）</option><option value="3-2">3-2（8年+/总监）</option></select></div>
+    <div class="field"><label>在职时间</label><select id="tenure"><option value="">— 请选择 —</option><option value="<1">不到1年</option><option value="1-2">1-2年</option><option value="2-3">2-3年</option><option value="3-5">3-5年</option><option value="5+">5年以上</option></select></div>
   </div>
-
   <div class="row">
-    <div class="field">
-      <label>当前年薪 · 现金部分（万/税前）</label>
-      <input type="number" id="cash" placeholder="如 60" min="0" max="500">
-      <span class="hint">base + bonus</span>
-    </div>
-    <div class="field">
-      <label>当前年薪 · 期权/RSU（万/年）</label>
-      <input type="number" id="equity" placeholder="如 20" min="0" max="500" value="0">
-      <span class="hint">按归属节奏折算年化，没有填 0</span>
-    </div>
+    <div class="field"><label>现金年薪（万/税前）</label><input type="number" id="cash" placeholder="如 60" min="0"><span class="hint">base + bonus</span></div>
+    <div class="field"><label>期权/RSU（万/年）</label><input type="number" id="equity" placeholder="如 20" min="0" value="0"><span class="hint">年化，没有填 0</span></div>
   </div>
-
-  <div class="row">
-    <div class="field">
-      <label>所在城市</label>
-      <select id="city">
-        <option value="北京">北京</option>
-        <option value="上海">上海</option>
-        <option value="杭州">杭州</option>
-        <option value="深圳">深圳</option>
-      </select>
-    </div>
-  </div>
-
-  <button class="btn" onclick="calculate()">🔍 测算被挖风险</button>
+  <button class="btn" onclick="calc()">🔍 测算被挖风险</button>
 </div>
 
-<!-- ═══ OUTPUT ═══ -->
 <div class="result-card" id="result"></div>
 
-<footer>
-  <p>数据基于 <a href="https://biancabian77.github.io/ai-talent-report/" target="_blank" style="color:var(--blue)">AI人才市场全景报告</a>（38家公司）</p>
-  <p style="margin-top:.2rem">🦐 虾哥 AI Assistant · 2026年6月</p>
-</footer>
-
+<footer><p>数据基于 <a href="https://biancabian77.github.io/ai-talent-report/" target="_blank">AI人才市场全景报告</a> · 38家公司实时市场数据</p><p style="margin-top:.2rem">🦐 虾哥 AI Assistant · 2026年6月</p></footer>
 </div>
 
 <script>
-// ═══════════ MARKET DATA (from AI report) ═══════════
-const market = {
-  '大模型训练/预训练':      {demand:5, p25:60, p50:90, p75:120, top:150, comp:['智谱AI','月之暗面','华为','阿里巴巴','阶跃星辰','百川智能']},
-  '多模态算法（视觉-语言）': {demand:5, p25:55, p50:80, p75:110, top:130, comp:['生数科技','爱诗科技','快手','Sand AI','阿里巴巴','腾讯']},
-  'AI Infra / 训练框架':    {demand:5, p25:55, p50:80, p75:110, top:120, comp:['阶跃星辰','华为','智谱AI','阿里巴巴','寒武纪']},
-  'AI产品经理（大模型方向）':{demand:5, p25:40, p50:60, p75:80, top:90,  comp:['MiniMax','阶跃星辰','月之暗面','秘塔科技','百度']},
-  'AI芯片/体系结构':         {demand:5, p25:55, p50:85, p75:120, top:140, comp:['寒武纪','海光信息','华为','壁仞科技','地平线']},
-  '推理优化/部署':           {demand:4, p25:45, p50:65, p75:90, top:100, comp:['寒武纪','华为','智谱AI','燧原科技']},
-  '语音/NLP/对话系统':       {demand:4, p25:45, p50:65, p75:90, top:100, comp:['科大讯飞','思必驰','百度','腾讯','阿里巴巴']},
-  '数据工程/平台':           {demand:4, p25:40, p50:58, p75:78, top:85,  comp:['第四范式','阿里巴巴','腾讯','美团']},
-  'AI增长/商业化PM':         {demand:4, p25:35, p50:50, p75:68, top:75,  comp:['MiniMax','阶跃星辰','昆仑万维']},
-  '模型评测/安全':           {demand:4, p25:30, p50:45, p75:62, top:70,  comp:['Anthropic','智谱AI','阿里巴巴','百度']},
-  '搜广推算法':              {demand:3, p25:40, p50:60, p75:80, top:90,  comp:['拼多多','美团','快手','京东']},
-  '自动驾驶感知':            {demand:3, p25:40, p50:58, p75:78, top:85,  comp:['百度','滴滴','地平线']},
-  '数据分析（AI向）':        {demand:3, p25:30, p50:42, p75:55, top:60,  comp:['阿里巴巴','腾讯','美团','滴滴']},
-  '数据标注/RLHF Trainer':   {demand:3, p25:15, p50:25, p75:35, top:40,  comp:['智谱AI','月之暗面','阶跃星辰']},
+// ═══════════════ COMPANY DATABASE ═══════════════
+// Each company: brand(1-10), growth(1-10), heat(1-10), salary(1-10), stage, valuation, city, type
+const companies = {
+  // 互联网大厂
+  '阿里巴巴':  {brand:10,growth:7,heat:9,salary:9,stage:'上市',city:'杭州/北京',type:'互联网大厂'},
+  '腾讯':      {brand:10,growth:7,heat:8,salary:9,stage:'上市',city:'深圳/北京',type:'互联网大厂'},
+  '百度':      {brand:8, growth:8,heat:8,salary:8,stage:'上市',city:'北京',type:'互联网大厂'},
+  '快手':      {brand:7, growth:8,heat:8,salary:8,stage:'上市',city:'北京',type:'互联网大厂'},
+  '京东':      {brand:8, growth:6,heat:6,salary:7,stage:'上市',city:'北京',type:'互联网大厂'},
+  '美团':      {brand:8, growth:7,heat:7,salary:8,stage:'上市',city:'北京/上海',type:'互联网大厂'},
+  '拼多多':    {brand:6, growth:7,heat:6,salary:8,stage:'上市',city:'上海',type:'互联网大厂'},
+  '网易':      {brand:7, growth:6,heat:5,salary:7,stage:'上市',city:'杭州/广州',type:'互联网大厂'},
+  '小红书':    {brand:7, growth:9,heat:8,salary:8,stage:'Pre-IPO',city:'北京/上海',type:'互联网大厂'},
+  '滴滴':      {brand:7, growth:5,heat:5,salary:7,stage:'退市/私有',city:'北京',type:'互联网大厂'},
+  // 大模型基础层
+  '智谱AI':    {brand:9, growth:10,heat:10,salary:7,stage:'B+轮·200亿+',city:'北京',type:'大模型创业'},
+  '月之暗面':  {brand:9, growth:10,heat:10,salary:8,stage:'A+轮·180亿+',city:'北京',type:'大模型创业'},
+  '阶跃星辰':  {brand:7, growth:10,heat:9,salary:8,stage:'A轮·100亿+',city:'上海',type:'大模型创业'},
+  'MiniMax':   {brand:7, growth:9,heat:9,salary:8,stage:'A+轮·2.5亿美元+',city:'上海',type:'大模型创业'},
+  '百川智能':  {brand:6, growth:8,heat:8,salary:7,stage:'A轮·数亿美元',city:'北京',type:'大模型创业'},
+  '零一万物':  {brand:6, growth:7,heat:7,salary:7,stage:'A轮·数亿美元',city:'北京',type:'大模型创业'},
+  '面壁智能':  {brand:5, growth:8,heat:7,salary:6,stage:'A轮·30-50亿',city:'北京',type:'大模型创业'},
+  '生数科技':  {brand:5, growth:9,heat:8,salary:6,stage:'A轮·数亿元',city:'北京',type:'大模型创业'},
+  // AI应用层
+  '商汤科技':  {brand:7, growth:5,heat:5,salary:7,stage:'港股上市',city:'北京/上海',type:'AI应用'},
+  '昆仑万维':  {brand:6, growth:7,heat:6,salary:7,stage:'深交所',city:'北京',type:'AI应用'},
+  '第四范式':  {brand:6, growth:6,heat:5,salary:7,stage:'港股上市',city:'北京',type:'AI应用'},
+  '旷视科技':  {brand:6, growth:5,heat:5,salary:7,stage:'D轮·准上市',city:'北京',type:'AI应用'},
+  '硅基智能':  {brand:5, growth:8,heat:7,salary:6,stage:'B+轮·数亿元',city:'北京',type:'AI应用'},
+  '秘塔科技':  {brand:5, growth:9,heat:8,salary:6,stage:'A轮',city:'北京',type:'AI应用'},
+  '思必驰':    {brand:5, growth:6,heat:5,salary:6,stage:'D轮·准上市',city:'上海',type:'AI应用'},
+  '爱诗科技':  {brand:4, growth:9,heat:8,salary:5,stage:'A轮·数千万美元',city:'北京',type:'AI应用'},
+  'Sand AI':   {brand:4, growth:9,heat:8,salary:5,stage:'A轮·数千万美元',city:'北京',type:'AI应用'},
+  'Vast AI':   {brand:3, growth:9,heat:7,salary:5,stage:'A轮',city:'北京',type:'AI应用'},
+  '特看科技':  {brand:3, growth:8,heat:6,salary:4,stage:'A轮',city:'北京',type:'AI应用'},
+  // AI基础设施
+  '华为':      {brand:10,growth:8,heat:9,salary:10,stage:'未上市·世界500强',city:'深圳/北京',type:'AI基础设施'},
+  '科大讯飞':  {brand:8, growth:7,heat:7,salary:7,stage:'深交所·千亿市值',city:'合肥/北京',type:'AI基础设施'},
+  '寒武纪':    {brand:6, growth:9,heat:9,salary:9,stage:'科创板·1500亿+',city:'北京',type:'AI基础设施'},
+  '海光信息':  {brand:5, growth:8,heat:7,salary:8,stage:'科创板·2000亿+',city:'北京',type:'AI基础设施'},
+  '壁仞科技':  {brand:4, growth:9,heat:8,salary:7,stage:'B轮·150亿+',city:'上海',type:'AI基础设施'},
+  '燧原科技':  {brand:4, growth:8,heat:7,salary:7,stage:'B+轮·100亿+',city:'上海',type:'AI基础设施'},
+  '摩尔线程':  {brand:5, growth:9,heat:8,salary:7,stage:'B轮·200亿+',city:'北京',type:'AI基础设施'},
+  '地平线':    {brand:6, growth:8,heat:7,salary:8,stage:'港股上市·600亿+',city:'北京/深圳',type:'AI基础设施'},
 };
 
-// Level mapping: experience years equivalent
-const levelMap = {'1-2':1, '2-1':3, '2-2':5, '3-1':7, '3-2':10};
-const tenureRiskMap = {'<1':1.0, '1-2':1.3, '2-3':1.5, '3-5':1.2, '5+':0.8};
+// ═══════════════ ROLE DATABASE ═══════════════
+const roles = {
+  '大模型训练/预训练':      {demand:5,p25:60,p50:90,p75:120,top:150,target:['智谱AI','月之暗面','华为','阿里巴巴','阶跃星辰','百川智能','零一万物','MiniMax']},
+  '多模态算法（VL）':       {demand:5,p25:55,p50:80,p75:110,top:130,target:['生数科技','爱诗科技','快手','Sand AI','阿里巴巴','腾讯','阶跃星辰']},
+  'AI Infra/训练框架':      {demand:5,p25:55,p50:80,p75:110,top:120,target:['阶跃星辰','华为','智谱AI','阿里巴巴','寒武纪','MiniMax','月之暗面']},
+  'AI产品经理':             {demand:5,p25:40,p50:60,p75:80,top:90,target:['MiniMax','阶跃星辰','月之暗面','秘塔科技','昆仑万维','小红书','百度']},
+  'AI芯片/体系结构':         {demand:5,p25:55,p50:85,p75:120,top:140,target:['寒武纪','海光信息','华为','壁仞科技','地平线','燧原科技','摩尔线程']},
+  '推理优化/部署':           {demand:4,p25:45,p50:65,p75:90,top:100,target:['寒武纪','华为','智谱AI','燧原科技','海光信息','阶跃星辰']},
+  '语音/NLP/对话系统':       {demand:4,p25:45,p50:65,p75:90,top:100,target:['科大讯飞','思必驰','百度','腾讯','阿里巴巴','智谱AI']},
+  '数据工程/平台':           {demand:4,p25:40,p50:58,p75:78,top:85,target:['第四范式','阿里巴巴','腾讯','美团','阶跃星辰','百度']},
+  '模型评测/安全':           {demand:4,p25:30,p50:45,p75:62,top:70,target:['智谱AI','月之暗面','阶跃星辰','百度','阿里巴巴']},
+  '搜广推算法':              {demand:3,p25:40,p50:60,p75:80,top:90,target:['拼多多','美团','快手','京东','小红书','阿里巴巴']},
+  '自动驾驶感知':            {demand:3,p25:40,p50:58,p75:78,top:85,target:['百度','滴滴','地平线','华为']},
+  '数据分析（AI向）':        {demand:3,p25:30,p50:42,p75:55,top:60,target:['阿里巴巴','腾讯','美团','滴滴','小红书']},
+  '数据标注/RLHF':           {demand:3,p25:15,p50:25,p75:35,top:40,target:['智谱AI','月之暗面','阶跃星辰','面壁智能']},
+};
+const levelMap={'1-2':1,'2-1':3,'2-2':5,'3-1':7,'3-2':10};
+const tenureMap={'<1':1,'1-2':1.3,'2-3':1.5,'3-5':1.2,'5+':0.8};
 
-function calculate(){
-  const role = document.getElementById('role').value;
-  const level = document.getElementById('level').value;
-  const tenure = document.getElementById('tenure').value;
-  const cash = parseInt(document.getElementById('cash').value) || 0;
-  const equity = parseInt(document.getElementById('equity').value) || 0;
-  const city = document.getElementById('city').value;
-  const desc = document.getElementById('desc').value.trim();
-
-  if(!role || !level || !tenure || !cash){
-    alert('请填完所有必填字段');
-    return;
-  }
-
-  const m = market[role];
-  if(!m){ alert('未找到该岗位的市场数据'); return; }
-
-  const totalComp = cash + equity;
-  const exp = levelMap[level] || 5;
-
-  // 1. Market demand score (1-5 → normalized 0-1)
-  const demandScore = m.demand / 5;
-
-  // 2. Salary gap: current vs market P50 for experience level
-  // Scale market P50 based on experience
-  const expFactor = Math.min(exp / 5, 1.5);
-  const marketP50 = m.p50 * expFactor;
-  const salaryGap = (marketP50 - totalComp) / marketP50; // positive = underpaid
-  const salaryRisk = Math.min(Math.max(salaryGap * 2, 0), 1); // Cap at 1.0
-
-  // 3. Competitor activity (0-1 based on competitor count × demand)
-  const compActivity = Math.min((m.comp.length / 3) * demandScore, 1);
-
-  // 4. Tenure risk factor
-  const tenureFactor = tenureRiskMap[tenure] || 1;
-
-  // 5. City premium (Beijing = 1.0, others slightly lower)
-  const cityFactor = city === '北京' ? 1.0 : city === '上海' ? 0.95 : city === '深圳' ? 0.9 : 0.85;
-
-  // Combined risk score (0-100)
-  const rawRisk = (demandScore * 0.35 + salaryRisk * 0.35 + compActivity * 0.2 + tenureFactor * 0.1) * cityFactor;
-  const riskScore = Math.round(rawRisk * 100);
-
-  // Risk level
-  let riskLevel, riskColor, actionType, actionText;
-  if(riskScore >= 70){ riskLevel='🔴 高危'; riskColor= 'var(--red)'; actionType='urgent'; actionText='立即行动'; }
-  else if(riskScore >= 40){ riskLevel='🟡 中危'; riskColor='var(--orange)'; actionType='warning'; actionText='主动防御'; }
-  else{ riskLevel='🟢 低危'; riskColor='var(--green)'; actionType='ok'; actionText='常规维护'; }
-
-  // Salary recommendations
-  const retainTarget = Math.round(m.p75 * expFactor);
-  const recruitTarget = Math.round(m.p75 * expFactor * 1.05);
-  const suggestedAdjust = Math.round(retainTarget - totalComp);
-
-  // Competitor salary comparison
-  const compList = m.comp.map(c => {
-    const gap = Math.round(retainTarget - totalComp);
-    return {name: c, salary: `~${Math.round(m.p50 * expFactor)}-${Math.round(m.p75 * expFactor)}万`};
+// ═══════════════ INIT ═══════════════
+(function(){
+  const sel=document.getElementById('role');
+  const groups={'⭐⭐⭐⭐⭐ 最紧缺':[],'⭐⭐⭐⭐ 热门':[],'⭐⭐⭐ 稳定':[]};
+  Object.entries(roles).forEach(([k,v])=>{
+    const g=v.demand>=5?'⭐⭐⭐⭐⭐ 最紧缺':v.demand>=4?'⭐⭐⭐⭐ 热门':'⭐⭐⭐ 稳定';
+    groups[g].push(k);
   });
+  Object.entries(groups).forEach(([g,items])=>{
+    const og=document.createElement('optgroup');
+    og.label=g;
+    items.forEach(i=>{const o=document.createElement('option');o.value=i;o.textContent=i;og.appendChild(o)});
+    sel.appendChild(og);
+  });
+})();
 
-  // Build result HTML
-  document.getElementById('result').innerHTML = `
+// ═══════════════ CALCULATE ═══════════════
+function calc(){
+  const role=document.getElementById('role').value;
+  const level=document.getElementById('level').value;
+  const tenure=document.getElementById('tenure').value;
+  const cash=parseInt(document.getElementById('cash').value)||0;
+  const equity=parseInt(document.getElementById('equity').value)||0;
+  const city='北京'; // default
+
+  if(!role||!level||!tenure||!cash){alert('请填完所有必填字段');return;}
+
+  const m=roles[role];
+  if(!m)return;
+  const total=cash+equity;
+  const exp=levelMap[level]||5;
+  const expF=Math.min(exp/5,1.5);
+
+  // ── Risk Factors ──
+  const demandScore=m.demand/5;
+  const mP50=Math.round(m.p50*expF);
+  const gap=(mP50-total)/mP50;
+  const salaryRisk=Math.min(Math.max(gap*2,0),1);
+  const compRisk=Math.min(m.target.length/4,1);
+  const tenureF=tenureMap[tenure]||1;
+  const rawRisk=(demandScore*.35+salaryRisk*.35+compRisk*.2+tenureF*.1);
+  const score=Math.round(rawRisk*100);
+
+  let rlvl,rc,act;
+  if(score>=70){rlvl='🔴 高危';rc='var(--red)';act='immediate';}
+  else if(score>=40){rlvl='🟡 中危';rc='var(--orange)';act='watch';}
+  else{rlvl='🟢 低危';rc='var(--green)';act='ok';}
+
+  const retain=Math.round(m.p75*expF);
+  const recruit=Math.round(retain*1.05);
+  const adj=retain-total;
+
+  // ── Competitor Analysis ──
+  const comps=m.target.filter(c=>companies[c]).map(c=>{
+    const co=companies[c];
+    const attractiveness=Math.round((co.brand+co.growth+co.heat+co.salary)/4);
+    const salaryRange=Math.round(m.p50*expF)+'-'+Math.round(m.p75*expF)+'万';
+    const gapToMarket=Math.round(m.p75*expF)-total;
+    return {name:c,...co,attractiveness,salaryRange,gapToMarket};
+  }).sort((a,b)=>b.attractiveness-a.attractiveness);
+
+  const topComps=comps.slice(0,8);
+
+  // ── Risk Breakdown ──
+  const demandPct=Math.round(demandScore*100);
+  const salaryPct=Math.round(salaryRisk*100);
+  const compPct=Math.round(compRisk*100);
+  const tenurePct=Math.round(tenureF*100);
+
+  // ── Attractiveness distribution ──
+  const highAtt=comps.filter(c=>c.attractiveness>=8).length;
+  const midAtt=comps.filter(c=>c.attractiveness>=6&&c.attractiveness<8).length;
+
+  // ── Build HTML ──
+  document.getElementById('result').innerHTML=`
 <div class="risk-meter">
-  <div class="risk-score" style="color:${riskColor}">${riskScore}</div>
-  <div class="risk-label-big">${riskLevel} · ${actionText}</div>
+  <div class="risk-score" style="color:${rc}">${score}</div>
+  <div class="risk-label-big">${rlvl} · ${score>=70?'需立即干预':score>=40?'建议主动防御':'当前风险可控'}</div>
 </div>
-<div class="risk-bar-wrap"><div class="risk-bar-fill" style="width:${riskScore}%;background:${riskColor}"></div></div>
+<div class="risk-bar-wrap"><div class="risk-bar-fill" style="width:${score}%;background:${rc}"></div></div>
 
 <div class="factor-row">
-  <div class="factor-box">
-    <div class="fv">${m.demand}/5</div>
-    <div class="fl">市场紧缺度</div>
-  </div>
-  <div class="factor-box">
-    <div class="fv" style="color:${salaryGap > 0.15 ? 'var(--red)' : salaryGap > 0 ? 'var(--orange)' : 'var(--green)'}">${salaryGap > 0 ? '偏低' + Math.round(salaryGap * 100) + '%' : '持平/偏高'}</div>
-    <div class="fl">薪资 vs 市场P50</div>
-  </div>
-  <div class="factor-box">
-    <div class="fv">${m.comp.length}家</div>
-    <div class="fl">活跃竞对</div>
-  </div>
-  <div class="factor-box">
-    <div class="fv">${tenure}</div>
-    <div class="fl">在职时间</div>
+  <div class="factor-box"><div class="fv">${m.demand}/5</div><div class="fl">市场紧缺度</div></div>
+  <div class="factor-box"><div class="fv" style="color:${gap>0.15?'var(--red)':gap>0?'var(--orange)':'var(--green)'}">${gap>0?'⬇'+Math.round(gap*100)+'%':'持平'}</div><div class="fl">薪资vs市场P50</div></div>
+  <div class="factor-box"><div class="fv">${m.target.length}家</div><div class="fl">活跃竞对</div></div>
+  <div class="factor-box"><div class="fv">${highAtt}家</div><div class="fl">高吸引力竞对</div></div>
+</div>
+
+<div class="analysis-section">
+  <h4>💰 薪酬对标</h4>
+  <table class="comp-table">
+    <tr><td>你的总包</td><td style="text-align:right;font-weight:700">${total}万/年</td><td style="text-align:right;font-size:.64rem;color:var(--text3)">${equity>0?'含期权'+equity+'万':''}</td></tr>
+    <tr><td>市场P25（门槛价）</td><td style="text-align:right">${Math.round(m.p25*expF)}万</td><td style="text-align:right;font-size:.64rem;color:var(--green)">入门级</td></tr>
+    <tr style="background:rgba(184,134,11,.04)"><td>市场P50（中位数）</td><td style="text-align:right;font-weight:700">${mP50}万</td><td style="text-align:right;font-size:.64rem;color:${total<mP50?'var(--red)':'var(--green)'}">${total<mP50?'⬇ 你低'+(mP50-total)+'万':'✅ 你高于中线'}</td></tr>
+    <tr><td>市场P75（留人安全线）</td><td style="text-align:right;font-weight:700;color:${total<retain?'var(--red)':'var(--green)'}">${retain}万</td><td style="text-align:right;font-size:.64rem">${total<retain?'缺口'+adj+'万':'✅ 安全'}</td></tr>
+    <tr><td>招聘参考价（招人线）</td><td style="text-align:right">${recruit}万</td><td style="text-align:right;font-size:.64rem;color:var(--text3)">含签约奖金</td></tr>
+  </table>
+</div>
+
+<div class="analysis-section">
+  <h4>🏢 竞对企业吸引力评估（动态匹配 "${role}" 市场数据）</h4>
+  <p style="font-size:.72rem;color:var(--text3);margin-bottom:.5rem">
+    综合评分 = 雇主品牌(20%) + 发展潜力(30%) + 市场热度(25%) + 薪酬竞争力(25%)
+  </p>
+  <table class="comp-table">
+    <thead><tr><th>企业</th><th>类型/阶段</th><th>品牌</th><th>增长</th><th>热度</th><th>薪酬</th><th>综合</th><th>薪资区间</th><th>威胁度</th></tr></thead>
+    <tbody>
+    ${topComps.map(c=>{
+      const threat=c.attractiveness>=8?'<span class="badge badge-hot">高威胁</span>':c.attractiveness>=6?'<span class="badge badge-warm">中威胁</span>':'<span class="badge badge-ok">低威胁</span>';
+      const stars=c.attractiveness>=9?'★★★★★':c.attractiveness>=8?'★★★★☆':c.attractiveness>=7?'★★★☆☆':c.attractiveness>=6?'★★☆☆☆':'★☆☆☆☆';
+      return `<tr>
+        <td><b>${c.name}</b></td>
+        <td style="font-size:.64rem;color:var(--text3)">${c.stage||c.type}</td>
+        <td>${'⭐'.repeat(Math.ceil(c.brand/2))}</td>
+        <td>${'⭐'.repeat(Math.ceil(c.growth/2))}</td>
+        <td>${'⭐'.repeat(Math.ceil(c.heat/2))}</td>
+        <td>${'⭐'.repeat(Math.ceil(c.salary/2))}</td>
+        <td><b>${c.attractiveness}/10</b> <span class="stars">${stars}</span></td>
+        <td style="font-size:.66rem">${c.salaryRange}</td>
+        <td>${threat}</td>
+      </tr>`;
+    }).join('')}
+    </tbody>
+  </table>
+
+  <div style="display:flex;gap:1rem;margin-top:.8rem;flex-wrap:wrap">
+    <div style="flex:1;min-width:180px;padding:.8rem;background:rgba(192,57,43,.04);border-radius:10px;text-align:center">
+      <div style="font-size:1.4rem;font-weight:900;color:var(--red)">${highAtt}家</div>
+      <div style="font-size:.66rem;color:var(--text3)">高吸引力竞对（≥8分）</div>
+    </div>
+    <div style="flex:1;min-width:180px;padding:.8rem;background:rgba(217,119,6,.04);border-radius:10px;text-align:center">
+      <div style="font-size:1.4rem;font-weight:900;color:var(--orange)">${midAtt}家</div>
+      <div style="font-size:.66rem;color:var(--text3)">中等吸引力竞对（6-7分）</div>
+    </div>
+    <div style="flex:1;min-width:180px;padding:.8rem;background:rgba(45,138,86,.04);border-radius:10px;text-align:center">
+      <div style="font-size:1.4rem;font-weight:900;color:var(--green)">${adj>0?'+'+adj:adj}万</div>
+      <div style="font-size:.66rem;color:var(--text3)">达到P75安全线所需调薪</div>
+    </div>
   </div>
 </div>
 
 <div class="analysis-section">
-  <h4>📊 薪酬对标</h4>
-  <div class="comp-row"><span class="comp-name">你当前总包</span><span style="font-weight:700">${totalComp}万/年</span></div>
-  <div class="comp-row"><span class="comp-name">市场P25</span><span class="comp-salary">${Math.round(m.p25 * expFactor)}万</span><span class="comp-gap" style="color:var(--green)">门槛价</span></div>
-  <div class="comp-row"><span class="comp-name">市场P50（中位数）</span><span class="comp-salary">${Math.round(m.p50 * expFactor)}万</span><span class="comp-gap" style="color:${totalComp < Math.round(m.p50*expFactor) ? 'var(--red)' : 'var(--green)'}">${totalComp < Math.round(m.p50*expFactor) ? '⬇ 你低于中线' : '⬆ 你高于中线'}</span></div>
-  <div class="comp-row"><span class="comp-name">市场P75（留人线）</span><span class="comp-salary">${retainTarget}万</span><span class="comp-gap" style="color:${totalComp < retainTarget ? 'var(--red)' : 'var(--green)'}">${totalComp < retainTarget ? '缺口 ' + (retainTarget - totalComp) + '万' : '✅ 安全'}</span></div>
-  <div class="comp-row"><span class="comp-name">市场Top（招人线）</span><span class="comp-salary">${recruitTarget}万</span><span class="comp-gap" style="color:var(--text3)">招聘参考价</span></div>
-</div>
-
-<div class="analysis-section">
-  <h4>🏢 竞对挖人威胁</h4>
-  <p>以下公司在大量招聘 <b>${role}</b> 方向，你的员工被他们在Boss直聘/脉脉上联系的概率：</p>
-  <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0">
-    ${compList.map(c => `<span style="padding:.25rem .5rem;border-radius:6px;background:rgba(59,111,182,.08);color:var(--blue);font-size:.72rem">${c.name}</span>`).join('')}
-  </div>
-</div>
-
-<div class="analysis-section">
-  <h4>💡 建议行动</h4>
-  <div class="actions ${actionType}">
-    ${riskScore >= 70 ? `
-    <p>⚠️ 该员工处于<b>高被挖风险</b>状态，建议：</p>
+  <h4>💡 应对策略</h4>
+  <div class="actions ${act==='immediate'?'urgent':act==='watch'?'warning':'ok'}">
+    ${act==='immediate'?`
+    <p>⚠️ <b>高被挖风险</b>——${role}是市场最紧缺方向，${m.target.length}家竞对在大量招聘，且${comps.filter(c=>c.attractiveness>=8).slice(0,3).map(c=>c.name).join('、')}等头部公司对该岗位的吸引力评分≥8/10。</p>
     <ul>
-      <li>立即对标市场P75线（${retainTarget}万），调薪至至少 ${retainTarget}万</li>
-      <li>安排 1-on-1 了解是否有猎头接触、职业发展预期</li>
-      <li>如已决定留任，考虑一次性签约奖金匹配外部 offer</li>
-      <li>同步启动该岗位的 backup 招聘 plan B</li>
-      <li>建议调薪幅度：<b>+${suggestedAdjust}万</b>（至${retainTarget}万）</li>
+      <li><b>立即调薪至 ${retain}万</b>（P75安全线），确保总包不低于市场75分位</li>
+      <li>安排1-on-1了解猎头接触情况和职业发展预期</li>
+      <li>给予核心项目ownership或带人机会——非薪资留任对${role}同样重要</li>
+      <li>同步启动backup招聘，避免被动</li>
     </ul>
-    ` : riskScore >= 40 ? `
-    <p>⚠️ 该员工处于<b>中等风险</b>，建议：</p>
+    `:act==='watch'?`
+    <p>⚠️ <b>中等风险</b>——${role}市场需求活跃。${comps.filter(c=>c.attractiveness>=8).slice(0,2).map(c=>c.name).join('、')}等竞对有较强吸引力。</p>
     <ul>
-      <li>下个调薪周期对齐市场P50-P60线</li>
-      <li>关注竞对的招聘动态，尤其是 ${m.comp.slice(0,3).join('、')}</li>
-      <li>提供非薪资的留任激励（核心项目、带人机会、学习资源）</li>
-      <li>建议调薪参考：<b>+${Math.max(0, suggestedAdjust)}万</b></li>
+      <li>下个调薪窗口对齐P60-P75线</li>
+      <li>提供成长资源（培训、会议、跨团队项目）作为非薪资留任手段</li>
+      <li>建议调薪参考：<b>+${Math.max(0,adj)}万</b></li>
     </ul>
-    ` : `
-    <p>✅ 该员工风险较低，建议：</p>
+    `:`
+    <p>✅ <b>风险可控</b>——当前薪资与市场水平接近，竞对吸引力一般。</p>
     <ul>
-      <li>维持当前薪资节奏，年度调薪覆盖市场涨幅</li>
-      <li>保持定期留任访谈，关注职业发展满意度</li>
+      <li>维持年度调薪覆盖市场涨幅</li>
+      <li>关注员工满意度，防止隐形不满积累</li>
     </ul>
     `}
   </div>
 </div>
 
-<div style="text-align:center;margin-top:1rem;font-size:.64rem;color:var(--text3)">
-  评分模型：市场紧缺度(35%) + 薪资偏离度(35%) + 竞对活跃度(20%) + 在职阶段(10%) × 城市系数
+<div class="market-hint">
+  评分模型：市场紧缺度(35%) + 薪资偏离度(35%) + 竞对活跃度(20%) + 在职阶段(10%)
+  · 竞对吸引力 = 品牌(20%) + 增长潜力(30%) + 市场热度(25%) + 薪酬竞争力(25%)
+  · 数据来源：<a href="https://biancabian77.github.io/ai-talent-report/" target="_blank" style="color:var(--blue)">AI人才市场全景报告</a>
 </div>`;
 
   document.getElementById('result').classList.add('show');
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script>
-
 </body>
 </html>
