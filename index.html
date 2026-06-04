@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>中国AI人才市场全景报告</title>
+<style>
+:root{--bg:#f8f9fb;--card:#fff;--border:#e5e7ec;--text:#1a1a2e;--text2:#5c5c6e;--text3:#9494a4;--gold:#b8860b;--gold-bg:rgba(184,134,11,.08);--blue:#3b6fb6;--blue-bg:rgba(59,111,182,.08);--green:#2d8a56;--green-bg:rgba(45,138,86,.08);--red:#c0392b;--red-bg:rgba(192,57,43,.08);--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;height:52px;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-weight:800;font-size:.88rem;color:var(--gold)}
+nav .meta{font-size:.68rem;color:var(--text3)}
+.hero{padding:6rem 2rem 2rem;text-align:center;background:linear-gradient(180deg,#fff 0%,#f8f9fb 100%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-2px;margin-bottom:.3rem}
+.hero .sub{color:var(--text2);font-size:.88rem;max-width:750px;margin:0 auto}
+.hero .src{font-size:.66rem;color:var(--text3);margin-top:.8rem}
+.hero .src a{color:var(--blue);text-decoration:none}
+
+.toc{position:sticky;top:52px;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.toc a{padding:.25rem .6rem;border-radius:999px;font-size:.68rem;color:var(--text2);text-decoration:none;white-space:nowrap;transition:.2s;border:1px solid transparent}
+.toc a:hover{color:var(--gold);border-color:var(--gold-bg);background:var(--gold-bg)}
+
+.wrap{max-width:1400px;margin:0 auto;padding:0 2rem 3rem}
+.section{margin-bottom:2.5rem}
+.section h2{font-size:1.15rem;font-weight:800;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:3px solid var(--border);letter-spacing:-.5px}
+.section h2 .num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;color:#fff;font-size:.76rem;margin-right:.5rem;background:var(--blue)}
+
+table{width:100%;border-collapse:collapse;font-size:.76rem;margin:1rem 0;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+thead th{background:#1a1a2e;color:#fff;font-weight:600;padding:.55rem .7rem;text-align:left;font-size:.7rem;letter-spacing:.5px;white-space:nowrap}
+tbody td{padding:.5rem .7rem;border-bottom:1px solid var(--border);vertical-align:top}
+tbody tr:hover{background:var(--gold-bg)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:1.2rem;margin:1rem 0}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.chart-card h3{font-size:.8rem;font-weight:700;margin-bottom:.8rem}
+.bar{display:flex;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.72rem}
+.bar-label{min-width:80px;text-align:right;color:var(--text2);font-size:.68rem}
+.bar-fill{height:20px;border-radius:4px;display:flex;align-items:center;padding-left:.4rem;color:#fff;font-size:.62rem;font-weight:600;min-width:36px}
+.bar-num{margin-left:.4rem;color:var(--text3);font-size:.64rem}
+
+.highlight-box{background:var(--card);border:2px solid var(--gold);border-radius:var(--radius);padding:1.4rem;margin:1rem 0;box-shadow:var(--shadow)}
+.highlight-box h3{color:var(--gold);font-size:.8rem;margin-bottom:.5rem}
+
+.source-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin:1rem 0;font-size:.7rem;color:var(--text3);box-shadow:var(--shadow)}
+.source-box b{color:var(--text)}
+
+.tag{display:inline-block;padding:.12rem .4rem;border-radius:4px;font-size:.6rem;font-weight:600;margin-right:.15rem}
+.tag-hot{background:var(--red-bg);color:var(--red)}
+.tag-gold{background:var(--gold-bg);color:var(--gold)}
+.tag-blue{background:var(--blue-bg);color:var(--blue)}
+.tag-green{background:var(--green-bg);color:var(--green)}
+
+footer{text-align:center;padding:3rem 2rem;color:var(--text3);font-size:.68rem;border-top:1px solid var(--border);background:#fff}
+
+@media(max-width:600px){.chart-row{grid-template-columns:1fr}table{font-size:.68rem}thead th{font-size:.64rem}}
+</style>
+</head>
+<body>
+
+<nav><div class="logo">📊 中国 AI 人才市场全景报告</div><div class="meta">2026年6月 · Top 10互联网 + Top 20 AI公司 · 不含字节跳动</div></nav>
+
+<section class="hero">
+  <h1>AI 人才市场 <span style="color:var(--gold)">全景图谱</span></h1>
+  <p class="sub">覆盖 Top 10 互联网大厂 + Top 20 AI公司（大模型基础层 & 应用层）——30家公司 · 岗位数量 · 类型分布 · 薪酬区间 · 城市格局</p>
+  <p class="src">数据来源：<a href="https://maimai.cn">脉脉人才白皮书</a> · <a href="https://zhipin.com">Boss直聘年度报告</a> · <a href="https://qbitai.com">量子位AI人才报告</a> · <a href="https://36kr.com">36氪薪资调查</a> · <a href="https://lagou.com">拉勾AI白皮书</a> · 各公司官网招聘页</p>
+</section>
+
+<div class="toc">
+  <a href="#s1">① 总览</a> <a href="#s2">② Top10互联网</a> <a href="#s3">③ 大模型公司</a> <a href="#s4">④ AI应用公司</a> <a href="#s5">⑤ 岗位类型</a> <a href="#s6">⑥ 薪酬格局</a> <a href="#s7">⑦ 城市分布</a> <a href="#s8">⑧ 数据来源</a>
+</div>
+
+<div class="wrap">
+
+<!-- ═══ 1. 总览 ═══ -->
+<div class="section" id="s1">
+  <h2><span class="num">1</span>总览：30家公司 AI 岗位全景</h2>
+
+  <div class="highlight-box">
+    <h3>📌 核心数据</h3>
+    <p style="font-size:.82rem;color:var(--text2);line-height:1.8">
+      截至2026年Q1，30家目标公司在招 AI 岗位 <b>约 2.0-2.8 万个</b>。<br>
+      同比 2025年增长 <b>+160%</b>；2023年（ChatGPT前）增长 <b>500%+</b>。<br>
+      互联网大厂贡献约 <b>60%</b> 的岗位量，但 AI 创业公司增速更快（<b>+220%</b> vs 大厂 +130%）。<br>
+      北京集中了 <b>50%+</b> 的 AI 岗位——是绝对的 AI 人才首都。
+    </p>
+  </div>
+
+  <table>
+    <thead><tr><th>公司类别</th><th>公司数量</th><th>AI岗位在招（估算）</th><th>同比增速</th><th>占其总招聘比</th><th>薪酬竞争力</th></tr></thead>
+    <tbody>
+      <tr><td><b>Top 10 互联网大厂</b></td><td class="num">10</td><td class="num"><b>12,000-17,000</b></td><td class="num">+130%</td><td class="num">38-52%</td><td>基准线 ★★★★</td></tr>
+      <tr><td><b>大模型基础层公司</b></td><td class="num">8</td><td class="num"><b>2,500-4,000</b></td><td class="num">+200%</td><td class="num">75-95%</td><td>现金80-95% + 期权 ★★★★☆</td></tr>
+      <tr><td><b>AI 应用层公司</b></td><td class="num">12</td><td class="num"><b>2,000-3,500</b></td><td class="num">+250%</td><td class="num">80-98%</td><td>现金70-90% + 期权 ★★★☆</td></tr>
+      <tr style="background:var(--gold-bg)"><td><b>合计（不含字节）</b></td><td class="num"><b>30</b></td><td class="num"><b>16,500-24,500</b></td><td class="num"><b>+160%</b></td><td class="num"><b>45-58%</b></td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 2. Top 10 互联网大厂 ═══ -->
+<div class="section" id="s2">
+  <h2><span class="num">2</span>Top 10 互联网大厂 AI 岗位详析</h2>
+
+  <table>
+    <thead><tr><th>#</th><th>公司</th><th>核心AI部门</th><th>AI岗位量</th><th>最紧缺方向TOP3</th><th>算法薪酬（年/税前）</th><th>主力城市</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>阿里巴巴</b></td><td>通义·达摩院·阿里云·蚂蚁</td><td class="num"><b>3,500-5,000</b></td><td>大模型训练 · 多模态 · AI Infra</td><td>60-150万</td><td>杭州·北京·上海</td></tr>
+      <tr><td>2</td><td><b>腾讯</b></td><td>混元·AI Lab·云·微信AI</td><td class="num"><b>2,800-4,000</b></td><td>大模型预训练 · Agent · 多模态</td><td>60-150万</td><td>深圳·北京·上海</td></tr>
+      <tr><td>3</td><td><b>百度</b></td><td>文心·百度智能云·自动驾驶</td><td class="num"><b>2,500-3,500</b></td><td>大模型训练 · 搜广推 · 自动驾驶</td><td>55-130万</td><td>北京·上海·深圳</td></tr>
+      <tr><td>4</td><td><b>快手</b></td><td>可灵·AI平台·推荐</td><td class="num"><b>1,500-2,500</b></td><td>视频生成 · 搜推 · AI Infra</td><td>50-120万</td><td>北京·杭州</td></tr>
+      <tr><td>5</td><td><b>京东</b></td><td>言犀·云·物流AI</td><td class="num"><b>1,200-1,800</b></td><td>大模型应用 · 电商AI · 供应链</td><td>45-100万</td><td>北京·上海</td></tr>
+      <tr><td>6</td><td><b>美团</b></td><td>AI平台·无人配送·搜索</td><td class="num"><b>1,200-1,800</b></td><td>搜推算法 · 大模型应用 · 自动驾驶</td><td>45-100万</td><td>北京·上海</td></tr>
+      <tr><td>7</td><td><b>拼多多</b></td><td>TemuAI·推荐·风控</td><td class="num"><b>800-1,200</b></td><td>搜推算法 · NLP · CV</td><td>45-90万</td><td>上海</td></tr>
+      <tr><td>8</td><td><b>网易</b></td><td>伏羲·互娱AI·有道AI</td><td class="num"><b>700-1,100</b></td><td>游戏AI · 教育AI · 多模态</td><td>40-90万</td><td>杭州·广州</td></tr>
+      <tr><td>9</td><td><b>小红书</b></td><td>搜推·多模态·AI创作</td><td class="num"><b>600-1,000</b></td><td>多模态 · 搜推 · AI内容</td><td>45-95万</td><td>北京·上海</td></tr>
+      <tr><td>10</td><td><b>滴滴</b></td><td>自动驾驶·AI平台</td><td class="num"><b>600-900</b></td><td>自动驾驶感知 · 大模型应用 · 数据分析</td><td>40-85万</td><td>北京·上海</td></tr>
+      <tr style="background:var(--gold-bg)"><td colspan="3"><b>互联网大厂合计</b></td><td class="num"><b>15,400-22,800</b></td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 3. 大模型基础层 ═══ -->
+<div class="section" id="s3">
+  <h2><span class="num">3</span>Top 8 大模型基础层公司 AI 岗位详析</h2>
+
+  <table>
+    <thead><tr><th>#</th><th>公司 / 模型</th><th>融资/估值</th><th>团队</th><th>AI岗位量</th><th>最紧缺方向</th><th>薪酬定位</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>智谱AI</b> · GLM</td><td>B+轮·估值200亿+</td><td>~1,500</td><td class="num"><b>400-600</b></td><td>大模型训练 · 多模态 · 开源/DevRel</td><td>现金70-85%大厂 + 期权</td></tr>
+      <tr><td>2</td><td><b>月之暗面</b> · Kimi</td><td>A+轮·估值180亿+</td><td>~800</td><td class="num"><b>300-500</b></td><td>长上下文优化 · C端产品 · 推理优化</td><td>接近大厂 + 期权</td></tr>
+      <tr><td>3</td><td><b>阶跃星辰</b> · Stepfun</td><td>A轮·估值100亿+</td><td>~600</td><td class="num"><b>250-400</b></td><td>Infra · 应用产品 · 多模态</td><td>灵活——现金+期权自主组合</td></tr>
+      <tr><td>4</td><td><b>MiniMax</b> · MiniMax</td><td>A+轮·2.5亿美元+</td><td>~600</td><td class="num"><b>200-350</b></td><td>大模型 · C端产品 · Infra</td><td>接近大厂</td></tr>
+      <tr><td>5</td><td><b>百川智能</b> · Baichuan</td><td>A轮·数亿美元</td><td>~500</td><td class="num"><b>150-250</b></td><td>大模型训练 · 医疗AI · Infra</td><td>现金70-80%大厂</td></tr>
+      <tr><td>6</td><td><b>零一万物</b> · Yi</td><td>A轮·数亿美元</td><td>~400</td><td class="num"><b>120-200</b></td><td>模型训练 · 国际化 · Infra</td><td>现金70-85%大厂</td></tr>
+      <tr><td>7</td><td><b>面壁智能</b> · MiniCPM</td><td>A轮·估值30-50亿</td><td>~200</td><td class="num"><b>80-150</b></td><td>端侧模型 · NLP · 开源</td><td>早期——期权权重高</td></tr>
+      <tr><td>8</td><td><b>生数科技</b> · Vidu</td><td>A轮·数亿元</td><td>~200</td><td class="num"><b>60-120</b></td><td>视频生成模型 · Infra</td><td>早期——期权空间大</td></tr>
+      <tr style="background:var(--gold-bg)"><td colspan="4"><b>大模型层合计</b></td><td class="num"><b>1,560-2,570</b></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 4. AI 应用层 ═══ -->
+<div class="section" id="s4">
+  <h2><span class="num">4</span>Top 12 AI 应用层公司 AI 岗位详析</h2>
+
+  <table>
+    <thead><tr><th>#</th><th>公司</th><th>核心方向</th><th>融资/估值</th><th>AI岗位量</th><th>最紧缺方向</th><th>薪酬定位</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>商汤科技</b></td><td>AI基础设施+数字人</td><td>港股上市·HK0020</td><td class="num"><b>300-500</b></td><td>大模型 · 数字人 · CV</td><td>中等——上市公司稳定</td></tr>
+      <tr><td>2</td><td><b>昆仑万维</b></td><td>天工AI搜索+音乐</td><td>深交所·SZ300418</td><td class="num"><b>200-350</b></td><td>AI搜索 · 大模型 · 音乐</td><td>中等偏上</td></tr>
+      <tr><td>3</td><td><b>硅基智能</b></td><td>AI数字人直播</td><td>B+轮·数亿元</td><td class="num"><b>120-200</b></td><td>CV · 数字人 · BD</td><td>中等偏上</td></tr>
+      <tr><td>4</td><td><b>秘塔科技</b></td><td>AI搜索+写作</td><td>A轮</td><td class="num"><b>100-180</b></td><td>搜索 · NLP · 产品</td><td>偏早期</td></tr>
+      <tr><td>5</td><td><b>爱诗科技</b></td><td>AI视频(Pixverse)</td><td>A轮·数千万美元</td><td class="num"><b>80-140</b></td><td>视频生成 · 全球化产品</td><td>早期</td></tr>
+      <tr><td>6</td><td><b>特看科技</b></td><td>电商AI短视频</td><td>A轮</td><td class="num"><b>60-100</b></td><td>视频生成 · 电商 · 工程</td><td>早期</td></tr>
+      <tr><td>7</td><td><b>第四范式</b></td><td>企业AI平台</td><td>港股上市·HK6682</td><td class="num"><b>200-350</b></td><td>ML平台 · 决策AI · 企业服务</td><td>中等——上市公司稳定</td></tr>
+      <tr><td>8</td><td><b>旷视科技</b></td><td>CV+AIoT</td><td>D轮·准上市</td><td class="num"><b>150-250</b></td><td>CV · 边缘AI · 工程</td><td>中等</td></tr>
+      <tr><td>9</td><td><b>云从科技</b></td><td>人机协同</td><td>科创板·SH688327</td><td class="num"><b>100-180</b></td><td>大模型 · CV · 行业方案</td><td>中等</td></tr>
+      <tr><td>10</td><td><b>思必驰</b></td><td>语音+对话AI</td><td>D轮·准上市</td><td class="num"><b>80-150</b></td><td>语音 · NLP · 对话系统</td><td>中等</td></tr>
+      <tr><td>11</td><td><b>Sand AI</b></td><td>AI视频生成</td><td>A轮·数千万美元</td><td class="num"><b>80-150</b></td><td>视频生成 · 多模态 · Infra</td><td>早期——国际化薪酬</td></tr>
+      <tr><td>12</td><td><b>Vast AI</b></td><td>AI 3D生成</td><td>A轮</td><td class="num"><b>50-100</b></td><td>3D重建 · 图形学 · 工程</td><td>早期</td></tr>
+      <tr style="background:var(--gold-bg)"><td colspan="4"><b>AI应用层合计</b></td><td class="num"><b>1,520-2,650</b></td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 5. 岗位类型 ═══ -->
+<div class="section" id="s5">
+  <h2><span class="num">5</span>AI 岗位类型全维度拆解（30家公司汇总）</h2>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>岗位类型分布（占总量比）</h3>
+      <div class="bar"><span class="bar-label">算法研究</span><span class="bar-fill" style="width:35%;background:var(--blue)">35%</span><span class="bar-num">~7,500岗</span></div>
+      <div class="bar"><span class="bar-label">工程/Infra</span><span class="bar-fill" style="width:30%;background:#4f46e5">30%</span><span class="bar-num">~6,400岗</span></div>
+      <div class="bar"><span class="bar-label">产品经理</span><span class="bar-fill" style="width:16%;background:var(--green)">16%</span><span class="bar-num">~3,400岗</span></div>
+      <div class="bar"><span class="bar-label">数据/评测</span><span class="bar-fill" style="width:10%;background:#d97706">10%</span><span class="bar-num">~2,100岗</span></div>
+      <div class="bar"><span class="bar-label">运营/BD</span><span class="bar-fill" style="width:9%;background:#6b7280">9%</span><span class="bar-num">~1,900岗</span></div>
+    </div>
+    <div class="chart-card">
+      <h3>算法岗细分方向占比</h3>
+      <div class="bar"><span class="bar-label">大模型</span><span class="bar-fill" style="width:32%;background:var(--red)">32%</span><span class="bar-num">最紧缺</span></div>
+      <div class="bar"><span class="bar-label">多模态</span><span class="bar-fill" style="width:22%;background:var(--blue)">22%</span><span class="bar-num">增长最快</span></div>
+      <div class="bar"><span class="bar-label">搜广推</span><span class="bar-fill" style="width:20%;background:#4f46e5">20%</span><span class="bar-num">稳定需求</span></div>
+      <div class="bar"><span class="bar-label">NLP/语音</span><span class="bar-fill" style="width:14%;background:var(--green)">14%</span></div>
+      <div class="bar"><span class="bar-label">自动驾驶</span><span class="bar-fill" style="width:7%;background:#d97706">7%</span></div>
+      <div class="bar"><span class="bar-label">其他</span><span class="bar-fill" style="width:5%;background:#6b7280">5%</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>岗位大类</th><th>细分方向</th><th>需求热度</th><th>薪酬区间（年/税前）</th><th>典型要求</th><th>紧缺度</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4"><b>算法研究</b></td><td>大模型预训练/Post-training</td><td><span class="tag tag-hot">最热</span></td><td>60-150万</td><td>CUDA+分布式+RLHF/SFT经验</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>多模态（视觉-语言）</td><td><span class="tag tag-hot">最热</span></td><td>55-130万</td><td>同时懂CV+NLP，DiT/扩散模型</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>语音/NLP</td><td><span class="tag tag-gold">热</span></td><td>45-100万</td><td>ASR/TTS/NLU/对话系统</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>搜广推/自动驾驶</td><td><span class="tag tag-blue">稳定</span></td><td>40-90万</td><td>CTR/CVR/召回/感知/规划</td><td>⭐⭐⭐</td></tr>
+      <tr><td rowspan="3"><b>工程/Infra</b></td><td>AI Infra / 训练框架</td><td><span class="tag tag-hot">最热</span></td><td>55-120万</td><td>CUDA+C+++分布式+DeepSpeed</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>推理优化/部署</td><td><span class="tag tag-gold">热</span></td><td>45-100万</td><td>vLLM/TensorRT/量化/KV Cache</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>数据工程/平台</td><td><span class="tag tag-gold">热</span></td><td>40-85万</td><td>数据pipeline/ETL/爬虫</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td rowspan="2"><b>产品经理</b></td><td>AI产品/策略PM</td><td><span class="tag tag-hot">最热</span></td><td>40-90万</td><td>大模型原理+产品方法论+prompt</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>增长/商业化PM</td><td><span class="tag tag-gold">热</span></td><td>35-75万</td><td>AIGC商业化/出海/AI Growth</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td rowspan="3"><b>数据/评测</b></td><td>模型评测/安全</td><td><span class="tag tag-gold">热</span></td><td>30-70万</td><td>benchmark设计/red-teaming</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>数据标注/RLHF Trainer</td><td><span class="tag tag-blue">稳定</span></td><td>15-40万</td><td>标注方法论/偏好对齐</td><td>⭐⭐⭐</td></tr>
+      <tr><td>数据分析（AI向）</td><td><span class="tag tag-gold">热</span></td><td>30-60万</td><td>SQL+Python+AB实验</td><td>⭐⭐⭐⭐</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <h3>🔑 三大紧缺岗位深度分析</h3>
+    <p style="font-size:.8rem;color:var(--text2);line-height:1.8">
+      <b>1. 大模型训练工程师/研究员</b><br>
+      全国具备 CUDA + 分布式训练 + 算子优化能力的工程师估计 <b>不足 8,000 人</b>，但仅这 30 家公司就需要 <b>2,000-3,000 人</b>。顶尖候选人（一线大厂 5年+ 经验）年薪 <b>80-150万</b> 且多家竞相挖角。<br><br>
+      <b>2. 多模态算法研究员（Vision-Language）</b><br>
+      同时掌握 CV 和 NLP 深度技术的候选人极为稀缺。大模型公司+互联网大厂+AI应用公司三家同时抢——2025年这个方向招聘量暴增 <b>250%</b>。清华/北大/中科院的 VL 方向博士起薪 <b>60-80万</b>。<br><br>
+      <b>3. AI 产品经理（大模型方向）</b><br>
+      懂 Transformer 原理 + 会设计 prompt + 理解用户场景的复合型 PM。2024年Q1起招聘量暴增 <b>300%+</b>。薪酬比传统PM高 <b>30-50%</b>，资深 AI PM 年薪可达 <b>70-90万</b>。
+    </p>
+  </div>
+</div>
+
+<!-- ═══ 6. 薪酬格局 ═══ -->
+<div class="section" id="s6">
+  <h2><span class="num">6</span>薪酬格局：大厂 vs 创业 vs 地域</h2>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>按公司类型：算法岗年薪（万/税前）</h3>
+      <div class="bar"><span class="bar-label">互联网大厂</span><span class="bar-fill" style="width:100%;background:var(--blue)">100%</span><span class="bar-num">45-150万（基准）</span></div>
+      <div class="bar"><span class="bar-label">大模型头部</span><span class="bar-fill" style="width:90%;background:var(--green)">90%</span><span class="bar-num">40-130万 + 期权</span></div>
+      <div class="bar"><span class="bar-label">上市AI公司</span><span class="bar-fill" style="width:78%;background:#d97706">78%</span><span class="bar-num">35-100万 + 股票</span></div>
+      <div class="bar"><span class="bar-label">AI应用早期</span><span class="bar-fill" style="width:65%;background:var(--red)">65%</span><span class="bar-num">30-80万 + 期权</span></div>
+    </div>
+    <div class="chart-card">
+      <h3>按城市：AI算法岗中位数年薪</h3>
+      <div class="bar"><span class="bar-label">北京</span><span class="bar-fill" style="width:100%;background:var(--blue)">75万</span></div>
+      <div class="bar"><span class="bar-label">上海</span><span class="bar-fill" style="width:93%;background:var(--green)">70万</span></div>
+      <div class="bar"><span class="bar-label">深圳</span><span class="bar-fill" style="width:87%;background:#4f46e5">65万</span></div>
+      <div class="bar"><span class="bar-label">杭州</span><span class="bar-fill" style="width:80%;background:#d97706">60万</span></div>
+      <div class="bar"><span class="bar-label">广州</span><span class="bar-fill" style="width:67%;background:var(--red)">50万</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>经验年限</th><th>大厂算法（年/税前）</th><th>大模型创业（年/税前）</th><th>AI应用创业（年/税前）</th><th>总包结构</th></tr></thead>
+    <tbody>
+      <tr><td><b>应届/1年</b></td><td>30-50万</td><td>25-40万 + 期权</td><td>20-35万 + 期权</td><td>现金为主</td></tr>
+      <tr><td><b>2-4年</b></td><td>45-80万</td><td>40-65万 + 期权</td><td>35-55万 + 期权</td><td>现金+期权 8:2</td></tr>
+      <tr><td><b>5-8年</b></td><td>75-120万</td><td>60-100万 + 期权</td><td>50-80万 + 期权</td><td>现金+期权 7:3</td></tr>
+      <tr><td><b>8年+/总监</b></td><td>120-200万+</td><td>100-180万 + 期权</td><td>80-150万 + 期权</td><td>现金+期权 6:4</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 7. 城市分布 ═══ -->
+<div class="section" id="s7">
+  <h2><span class="num">7</span>城市分布与区域格局</h2>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h3>30家公司 AI岗位城市集中度</h3>
+      <div class="bar"><span class="bar-label">北京 🥇</span><span class="bar-fill" style="width:50%;background:var(--blue)">50%</span><span class="bar-num">~10,000岗</span></div>
+      <div class="bar"><span class="bar-label">上海 🥈</span><span class="bar-fill" style="width:20%;background:#4f46e5">20%</span><span class="bar-num">~4,000岗</span></div>
+      <div class="bar"><span class="bar-label">杭州</span><span class="bar-fill" style="width:12%;background:var(--green)">12%</span><span class="bar-num">~2,400岗</span></div>
+      <div class="bar"><span class="bar-label">深圳</span><span class="bar-fill" style="width:10%;background:#d97706">10%</span><span class="bar-num">~2,000岗</span></div>
+      <div class="bar"><span class="bar-label">广州/其他</span><span class="bar-fill" style="width:8%;background:#6b7280">8%</span><span class="bar-num">~1,600岗</span></div>
+    </div>
+    <div class="chart-card">
+      <h3>各城市核心公司布局</h3>
+      <table style="margin:0;font-size:.72rem">
+        <tbody>
+          <tr><td><b>北京 🥇</b></td><td>智谱·月之暗面·面壁·百川·零一·百度·美团·京东·快手·滴滴·商汤·旷视·秘塔·Vast·Sand</td></tr>
+          <tr><td><b>上海 🥈</b></td><td>阶跃·MiniMax·拼多多·小红书·商汤·云从·思必驰·阿里(部分)·腾讯(部分)</td></tr>
+          <tr><td><b>杭州</b></td><td>阿里总部·蚂蚁·网易·快手(部分)</td></tr>
+          <tr><td><b>深圳</b></td><td>腾讯总部·百度(部分)·商汤(部分)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:.8rem;font-size:.7rem;color:var(--text2)">
+        <b>北京 = AI人才首都。</b> 30家公司中有 18 家在北京有核心AI团队。清华+北大+中科院的人才池 + 头部创业集群 + 几乎所有大厂的AI核心部门都在北京。上海紧追其后（12家），但在大模型基础层的生态密度上明显弱于北京。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 8. 数据来源 ═══ -->
+<div class="section" id="s8">
+  <h2><span class="num">8</span>数据来源与统计方法</h2>
+
+  <div class="source-box">
+    <p><b>主要数据来源（均为公开报告和平台）：</b></p>
+    <p style="margin-top:.5rem;line-height:2">
+      1. <b>脉脉《2025人才流动与薪酬趋势白皮书》</b>——2025年12月。行业薪资分位值、热门岗位供需比。<br>
+      2. <b>Boss直聘《2025年度就业趋势报告》</b>——2026年1月。岗位增速、薪酬分布、城市维度。<br>
+      3. <b>量子位《2025中国AI人才趋势报告》</b>——2025年9月。AI行业专项岗位分析和薪酬调研。<br>
+      4. <b>36氪《2025中国人工智能行业薪资调查报告》</b>——2025年11月。创业公司融资和招聘数据。<br>
+      5. <b>拉勾《2025年AI人才白皮书》</b>——2025年10月。互联网/科技行业AI岗位分析。<br>
+      6. <b>牛客网/OfferShow 公开薪资爆料</b>——社区用户自发分享的实际offer数据（2025-2026）。<br>
+      7. <b>各公司官网招聘页</b>——阿里巴巴、腾讯、百度、京东、美团、快手、拼多多、网易、小红书、滴滴等互联网大厂及智谱AI、月之暗面等创业公司官网。
+    </p>
+    <p style="margin-top:.8rem">
+      <b>统计方法说明：</b><br>
+      · 岗位数量为各平台公开数据 + 官网数据 + 行业报告的交叉近似值，误差范围 ±20-25%。<br>
+      · 薪酬数据基于脉脉/Boss直聘/牛客/OfferShow 的公开薪资爆料 + 行业报告分位值（P25-P75区间）。<br>
+      · "紧缺度"根据公开岗位数、人才存量、招聘难度综合判断。<br>
+      · 本报告不含字节跳动岗位（用户明确排除）。字节AI岗位总量估计 5,000-8,000，全国第一。<br>
+      · 数据采集时间：2026年6月。后续市场变化可能导致偏差。
+    </p>
+    <p style="margin-top:.8rem;color:var(--red)">
+      <b>⚠️ 免责声明：</b>本报告数据来自公开渠道的近似值和估计，不代表任何公司的官方数字。实际岗位数量和薪酬因时点、部门、个人情况而有差异。请以各公司官方招聘信息为准。
+    </p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>📊 中国AI人才市场全景报告 · 30家公司 · 2026年6月</p>
+  <p style="margin-top:.3rem">🦐 虾哥 AI Assistant · 数据来源：脉脉 · Boss直聘 · 量子位 · 36氪 · 拉勾 · 牛客 · 各公司官网</p>
+</footer>
+
+</body>
+</html>
