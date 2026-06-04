@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>团队被挖风险 & 薪酬策略分析模板</title>
+<style>
+:root{--bg:#f8f9fb;--card:#fff;--border:#e5e7ec;--text:#1a1a2e;--text2:#5c5c6e;--text3:#9494a4;--gold:#b8860b;--blue:#3b6fb6;--green:#2d8a56;--red:#c0392b;--orange:#d97706;--purple:#7c3aed;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.wrap{max-width:1100px;margin:0 auto;padding:3rem 2rem}
+h1{font-size:1.8rem;font-weight:900;letter-spacing:-1px;margin-bottom:.2rem}
+h1 span{color:var(--gold)}
+.subtitle{color:var(--text2);font-size:.88rem;margin-bottom:2rem}
+.section{margin-bottom:2.5rem}
+.section h2{font-size:1.1rem;font-weight:800;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:.5rem}
+.section h2 .num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:8px;color:#fff;font-size:.76rem;background:var(--blue);flex-shrink:0}
+
+/* Framework card */
+.framework{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0;box-shadow:var(--shadow)}
+.framework h3{font-size:.95rem;font-weight:700;margin-bottom:1.2rem;color:var(--text)}
+.flow{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.flow-box{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:1rem 1.5rem;text-align:center;min-width:160px;transition:.2s}
+.flow-box.active{border-color:var(--blue);background:rgba(59,111,182,.04)}
+.flow-box.risk{border-color:var(--red);background:rgba(192,57,43,.04)}
+.flow-box h4{font-size:.8rem;font-weight:700;margin-bottom:.2rem}
+.flow-box p{font-size:.68rem;color:var(--text2)}
+.flow-arrow{font-size:1.5rem;color:var(--text3)}
+
+/* Risk score bar */
+.risk-bar{display:flex;align-items:center;gap:.5rem;margin:.4rem 0;font-size:.74rem}
+.risk-label{min-width:90px;text-align:right;font-size:.68rem;color:var(--text2)}
+.risk-fill{height:28px;border-radius:6px;display:flex;align-items:center;padding-left:.5rem;color:#fff;font-size:.7rem;font-weight:600;transition:width .5s ease}
+.risk-num{margin-left:.5rem;font-size:.68rem;color:var(--text3)}
+
+/* Matrix */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin:1rem 0;box-shadow:var(--shadow)}
+.matrix-cell{padding:1.5rem;background:var(--card);text-align:center}
+.matrix-cell.urgent{background:rgba(192,57,43,.06);border-left:3px solid var(--red)}
+.matrix-cell.watch{background:rgba(217,119,6,.04);border-left:3px solid var(--orange)}
+.matrix-cell.maintain{background:rgba(45,138,86,.04);border-left:3px solid var(--green)}
+.matrix-cell.ignore{background:var(--card);border-left:3px solid var(--border)}
+.matrix-cell h4{font-size:.82rem;font-weight:700;margin-bottom:.3rem}
+.matrix-cell p{font-size:.7rem;color:var(--text2)}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:.76rem;margin:1rem 0;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+thead th{background:#1a1a2e;color:#fff;font-weight:600;padding:.5rem .7rem;text-align:left;font-size:.7rem}
+tbody td{padding:.45rem .7rem;border-bottom:1px solid var(--border)}
+tbody tr:hover{background:rgba(184,134,11,.05)}
+.badge{padding:.15rem .4rem;border-radius:4px;font-size:.6rem;font-weight:600}
+.badge-hot{background:rgba(192,57,43,.1);color:var(--red)}
+.badge-warm{background:rgba(217,119,6,.1);color:var(--orange)}
+.badge-ok{background:rgba(45,138,86,.1);color:var(--green)}
+
+/* placeholder */
+.placeholder{background:rgba(148,148,164,.08);border-radius:6px;padding:.3rem .6rem;color:var(--text3);font-size:.7rem;font-style:italic;display:inline-block}
+
+/* KPI cards */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;text-align:center;box-shadow:var(--shadow)}
+.kpi-card .value{font-size:1.8rem;font-weight:900;letter-spacing:-1px}
+.kpi-card .label{font-size:.7rem;color:var(--text3);margin-top:.2rem}
+.kpi-card.red .value{color:var(--red)}
+.kpi-card.orange .value{color:var(--orange)}
+.kpi-card.green .value{color:var(--green)}
+
+footer{text-align:center;padding:2rem;color:var(--text3);font-size:.68rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🔍 团队被挖风险 & 薪酬策略 <span>分析模板</span></h1>
+<p class="subtitle">基于 <a href="https://biancabian77.github.io/ai-talent-report/" target="_blank" style="color:var(--blue)">AI人才市场全景报告</a>（38家公司）· 定制化分析框架 · 填入你的团队数据即可产出</p>
+
+<!-- ═══════════ 1 ═══════════ -->
+<div class="section">
+  <h2><span class="num">1</span>分析逻辑总览</h2>
+
+  <div class="framework">
+    <div class="flow">
+      <div class="flow-box">
+        <h4>📊 输入</h4>
+        <p>你的团队数据<br>（岗位·职级·薪资）</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box active">
+        <h4>📈 市场对标</h4>
+        <p>市场紧缺度<br>薪酬分位值<br>竞对活跃度</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box risk">
+        <h4>⚠️ 风险评估</h4>
+        <p>被挖概率<br>离职影响<br>优先级排序</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">
+        <h4>💡 策略输出</h4>
+        <p>留人方案<br>招人底线<br>调薪建议</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;padding:1rem;background:rgba(148,148,164,.06);border-radius:var(--radius);font-size:.74rem;color:var(--text2);line-height:1.8">
+      <b>核心公式：</b><br>
+      <code style="background:rgba(59,111,182,.1);padding:.2rem .5rem;border-radius:4px">被挖风险 = 市场紧缺度(1-5) × 薪资偏离度(0.5-2.0) × 竞对活跃度(1-3)</code><br><br>
+      <b>风险等级：</b>
+      🟢 低风险(0-8) ｜ 🟡 中风险(9-15) ｜ 🔴 高风险(16-30)
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 2 ═══════════ -->
+<div class="section">
+  <h2><span class="num">2</span>被挖风险评估矩阵（填入你的团队后自动计算）</h2>
+
+  <table>
+    <thead><tr>
+      <th>员工（匿名）</th><th>岗位方向</th><th>职级/经验</th><th>当前薪资</th>
+      <th>市场紧缺度</th><th>市场薪资区间</th><th>薪资偏离度</th>
+      <th>竞对活跃度</th><th>风险分</th><th>建议</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="placeholder">员工A</span></td>
+        <td><span class="placeholder">大模型训练</span></td>
+        <td><span class="placeholder">2-2 / 3年</span></td>
+        <td><span class="placeholder">55万</span></td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>60-100万</td>
+        <td><span class="badge badge-warm">偏低15%</span></td>
+        <td>🔴 智谱·月之暗面·阶跃</td>
+        <td><b>22</b></td>
+        <td><span class="badge badge-hot">立即调薪</span></td>
+      </tr>
+      <tr>
+        <td><span class="placeholder">员工B</span></td>
+        <td><span class="placeholder">AI产品经理</span></td>
+        <td><span class="placeholder">2-1 / 2年</span></td>
+        <td><span class="placeholder">45万</span></td>
+        <td>⭐⭐⭐⭐</td>
+        <td>40-70万</td>
+        <td><span class="badge badge-ok">在区间内</span></td>
+        <td>🟡 MiniMax·阶跃</td>
+        <td><b>12</b></td>
+        <td><span class="badge badge-warm">关注</span></td>
+      </tr>
+      <tr>
+        <td><span class="placeholder">员工C</span></td>
+        <td><span class="placeholder">搜广推算法</span></td>
+        <td><span class="placeholder">3-1 / 6年</span></td>
+        <td><span class="placeholder">90万</span></td>
+        <td>⭐⭐⭐</td>
+        <td>75-110万</td>
+        <td><span class="badge badge-ok">在市场区间</span></td>
+        <td>🟢 大厂为主</td>
+        <td><b>6</b></td>
+        <td><span class="badge badge-ok">常规</span></td>
+      </tr>
+      <tr>
+        <td><span class="placeholder">员工D</span></td>
+        <td><span class="placeholder">多模态算法</span></td>
+        <td><span class="placeholder">2-2 / 4年</span></td>
+        <td><span class="placeholder">65万</span></td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>70-130万</td>
+        <td><span class="badge badge-hot">偏低30%</span></td>
+        <td>🔴 生数·爱诗·快手·Sand</td>
+        <td><b>28</b></td>
+        <td><span class="badge badge-hot">紧急调薪</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:.68rem;color:var(--text3);margin-top:.3rem">
+    以上为示例数据。填入你的团队实际数据后，风险分和优先级自动产出。
+  </p>
+</div>
+
+<!-- ═══════════ 3 ═══════════ -->
+<div class="section">
+  <h2><span class="num">3</span>动作优先级矩阵</h2>
+
+  <div class="matrix">
+    <div class="matrix-cell urgent">
+      <h4>🔴 立即行动</h4>
+      <p>核心岗位 + 高被挖风险<br>→ 紧急调薪 + 一对一留任沟通<br>→ 同步启动备选招聘</p>
+    </div>
+    <div class="matrix-cell watch">
+      <h4>🟡 主动防御</h4>
+      <p>核心岗位 + 低被挖风险<br>→ 提前调薪对齐市场<br>→ 定期做留任访谈</p>
+    </div>
+    <div class="matrix-cell maintain">
+      <h4>🟢 常规维护</h4>
+      <p>非核心 + 低被挖风险<br>→ 年度调薪覆盖<br>→ 不需要特殊行动</p>
+    </div>
+    <div class="matrix-cell ignore">
+      <h4>⚪ 观察</h4>
+      <p>非核心 + 高被挖风险<br>→ 衡量替换成本<br>→ 决定是否主动调整</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 4 ═══════════ -->
+<div class="section">
+  <h2><span class="num">4</span>薪酬策略框架</h2>
+
+  <div class="chart-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin:1rem 0">
+
+    <div class="framework" style="margin:0">
+      <h3>🔑 留人策略</h3>
+      <div class="risk-bar"><span class="risk-label">⭐5星紧缺岗</span><span class="risk-fill" style="width:100%;background:var(--red)">P75线 + 10%</span><span class="risk-num">70-150万</span></div>
+      <div class="risk-bar"><span class="risk-label">⭐4星热岗</span><span class="risk-fill" style="width:85%;background:var(--orange)">P50-P75线</span><span class="risk-num">50-100万</span></div>
+      <div class="risk-bar"><span class="risk-label">⭐3星稳定岗</span><span class="risk-fill" style="width:65%;background:var(--green)">P50线</span><span class="risk-num">40-80万</span></div>
+      <p style="font-size:.7rem;color:var(--text3);margin-top:.8rem">
+        <b>原则：</b>对紧缺岗位，留人成本 ≤ 替代成本。一个核心大模型训练工程师被挖，替换周期 3-6 个月 + 招聘费 5-10 万 + 团队士气损失 = 远高于 10-20% 的调薪。
+      </p>
+    </div>
+
+    <div class="framework" style="margin:0">
+      <h3>🎯 招人策略</h3>
+      <div class="risk-bar"><span class="risk-label">⭐5星紧缺岗</span><span class="risk-fill" style="width:90%;background:var(--blue)">P75线 + 签约奖金</span><span class="risk-num">75-160万</span></div>
+      <div class="risk-bar"><span class="risk-label">⭐4星热岗</span><span class="risk-fill" style="width:75%;background:var(--blue)">P60-P75线</span><span class="risk-num">55-110万</span></div>
+      <div class="risk-bar"><span class="risk-label">⭐3星稳定岗</span><span class="risk-fill" style="width:55%;background:var(--green)">P50-P60线</span><span class="risk-num">40-85万</span></div>
+      <p style="font-size:.7rem;color:var(--text3);margin-top:.8rem">
+        <b>竞品溢价系数：</b>华为/大厂 = 1.0（基准）<br>
+        大模型头部创业 = 现金 ×0.9 + 期权看涨<br>
+        AI芯片公司 = ×1.0-1.1（芯片稀缺溢价）
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ 5 ═══════════ -->
+<div class="section">
+  <h2><span class="num">5</span>竞对高活跃度岗位 × 薪酬敏感度</h2>
+
+  <p style="font-size:.74rem;color:var(--text2);margin-bottom:.8rem">基于报告数据，以下岗位是竞对挖人最活跃的方向——如果你的团队有这些人，他们正在被猎头频繁联系。</p>
+
+  <table>
+    <thead><tr><th>岗位方向</th><th>最活跃竞对</th><th>猎头挖人频率</th><th>跳槽涨幅</th><th>薪酬敏感度</th><th>应对</th></tr></thead>
+    <tbody>
+      <tr><td><b>大模型训练工程师</b></td><td>智谱·月之暗面·华为·阿里</td><td>每周1-3次</td><td>20-50%</td><td>⭐⭐⭐⭐⭐</td><td>P75线 + 签约奖金匹配跳槽涨幅</td></tr>
+      <tr><td><b>多模态算法</b></td><td>生数·爱诗·快手·Sand AI</td><td>每周1-2次</td><td>25-40%</td><td>⭐⭐⭐⭐⭐</td><td>P75线，否则1年内必走</td></tr>
+      <tr><td><b>AI Infra工程师</b></td><td>阶跃·华为·智谱·阿里</td><td>每两周1-2次</td><td>15-35%</td><td>⭐⭐⭐⭐</td><td>P60线 + 技术成长空间</td></tr>
+      <tr><td><b>AI产品经理</b></td><td>MiniMax·阶跃·月之暗面</td><td>每月1-3次</td><td>15-30%</td><td>⭐⭐⭐⭐</td><td>P50线 + 项目自主权</td></tr>
+      <tr><td><b>推理优化工程师</b></td><td>寒武纪·华为·智谱</td><td>每两周1次</td><td>20-35%</td><td>⭐⭐⭐⭐</td><td>P60线 + 硬件资源</td></tr>
+      <tr><td><b>搜广推算法</b></td><td>拼多多·美团·快手</td><td>每月1-2次</td><td>10-20%</td><td>⭐⭐</td><td>P50线即可</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════ 6 ═══════════ -->
+<div class="section">
+  <h2><span class="num">6</span>下一步：你需要提供的输入数据</h2>
+
+  <div class="framework">
+    <p style="font-size:.8rem;color:var(--text2);line-height:2">
+      要产出你团队的定制化分析报告，需要以下数据（全部可以脱敏）：<br><br>
+      <b>1. 团队岗位清单</b> —— 每个成员的岗位方向（如"大模型训练""AI PM"等）、职级或经验年限<br>
+      <b>2. 薪酬区间</b> —— 每个成员的当前年薪范围（不需要精确数字，区间即可）<br>
+      <b>3. 你关心的竞对</b> —— 北京大模型公司？全行业？还是特定几家？<br>
+      <b>4. 历史流失数据</b>（如有）—— 过去 12 个月哪些岗位有人离职、去了哪里<br><br>
+      拿到这些数据后，我可以产出：<br>
+      · 被挖风险排序表（谁最危险，优先级排序）<br>
+      · 调薪建议（每人 vs 市场价对比，建议调整幅度）<br>
+      · 竞对挖人热力图（哪些公司在挖你的哪些人）<br>
+      · 招聘策略建议（如果要补人，什么价位能招到）
+    </p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>🔍 团队被挖风险 & 薪酬策略分析模板 · 基于AI人才市场全景报告（38家公司）</p>
+  <p style="margin-top:.3rem">🦐 虾哥 AI Assistant · 2026年6月</p>
+</footer>
+</body>
+</html>
